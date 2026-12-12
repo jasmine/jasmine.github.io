@@ -6,9 +6,9 @@ A list of supported browser and Node versions is included in the release notes
 of each version of Jasmine.
 
 Jasmine supports a rolling window of versions of Node and each supported browser.
-As a general rule, versions that still receive security updates, are available
-to test against in CI, and are available to us for local testing are fully 
-supported. Older versions are supported on a best effort basis for as long as
+As a general rule, we fully support versions that still receive security updates,
+are available to test against in CI, and are available to us for local testing.
+Older versions are supported on a best effort basis for as long as
 it's practical to do so.
 
 This approach allows Jasmine to keep supporting older versions of Node and
@@ -33,7 +33,7 @@ the release notes for the Jasmine packages that you're using.
       <td>Node</td>
       <td>Current, active, and maintenance LTS releases</td>
       <td>Past-EOL LTS releases that are still known to work and available in CI</td>
-      <td>Everything else, including odd-numbered major releases</td>
+      <td>Everything else, including odd-numbered major releases before Node 27</td>
     </tr>
     <tr>
       <td>Evergreen browsers (Chrome, Firefox mainline, Edge)</td>
@@ -50,10 +50,7 @@ the release notes for the Jasmine packages that you're using.
     <tr>
       <td>Safari</td>
       <td></td>
-      <td>
-        The latest version available on GitHub Actions, plus any pre-18 versions
-        that are still known to work and available on Saucelabs
-      </td>
+      <td>The latest version available on GitHub Actions</td>
       <td>Everything else</td>
     </tr>
     <tr>
