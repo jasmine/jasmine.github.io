@@ -34,3 +34,34 @@ it("throws if you call any methods", function() {
   }).toThrowError("Do Not Call Me");
 });
 ```
+
+## Giving a spy a reusable behavior
+
+Use `jasmine.addSpyStrategy` when several spies need the same behavior but
+you don't want to change what other spies do by default. For example, specs
+for a callback-based API can share a strategy that delivers a chosen result:
+
+```javascript
+describe("a callback-based lookup", function() {
+  beforeEach(function() {
+    jasmine.addSpyStrategy("callBackWith", function(result) {
+      return function(id, callback) {
+        callback(result);
+      };
+    });
+  });
+
+  it("delivers the configured result to the caller", function() {
+    const lookup = jasmine.createSpy("lookup").and.callBackWith("found");
+    const receive = jasmine.createSpy("receive");
+
+    lookup(42, receive);
+
+    expect(receive).toHaveBeenCalledOnceWith("found");
+  });
+});
+```
+
+The factory receives `"found"` when the spec configures the spy with
+`.and.callBackWith("found")`. The function it returns runs later, when
+`lookup(42, receive)` is called, with `42` and `receive` as its arguments.
